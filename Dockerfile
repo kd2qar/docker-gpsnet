@@ -51,14 +51,15 @@ COPY --chmod=755 <<-"PUMPIT" /bin/catit2
 	echo "Listening on Port: ${PORT}"
 	echo "Listening on Addr: ${HOSTIP}"
 	ncat -l -k -p $PORT -e "/usr/bin/gpspipe -r $GPSD_SERVER" &
+	echo "Listening on Test Port: ${PORT_TEST}"
 	ncat -l -k -p $PORT_TEST -e /bin/nmeapump
 	PUMPIT
 
 ## TEMPORARY UNTIL GPS IS BACK ON LINE
 COPY --chmod=755 <<-"FAKEIT" /bin/catit3
 	#!/bin/sh
-	echo "GPS Server: ${GPSD_SERVER}"
-	echo "Listening on Port: ${PORT_TEST}"
+	#echo "GPS Server: ${GPSD_SERVER}"
+	echo "Listening on Test Port: ${PORT_TEST}"
 	echo "Listening on Addr: ${HOSTIP}"
 	echo "USING /bin/nmeapump"
 	#ncat -l -k -p $PORT -e "/usr/bin/gpspipe -r $GPSD_SERVER" &
